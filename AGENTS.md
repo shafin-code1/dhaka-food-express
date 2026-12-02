@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep restaurant and menu discovery public, but guard every marketplace write with account roles and database policies so browsing stays open without weakening order security.
