@@ -130,6 +130,7 @@ export type Database = {
           customer_name: string
           customer_phone: string
           delivered_at: string | null
+          delivery_distance_meters: number | null
           delivery_fee: number
           id: string
           note: string | null
@@ -151,6 +152,7 @@ export type Database = {
           customer_name: string
           customer_phone: string
           delivered_at?: string | null
+          delivery_distance_meters?: number | null
           delivery_fee: number
           id?: string
           note?: string | null
@@ -171,6 +173,7 @@ export type Database = {
           customer_name?: string
           customer_phone?: string
           delivered_at?: string | null
+          delivery_distance_meters?: number | null
           delivery_fee?: number
           id?: string
           note?: string | null
@@ -208,6 +211,8 @@ export type Database = {
           created_at: string
           full_name: string | null
           id: string
+          latitude: number | null
+          longitude: number | null
           phone: string | null
         }
         ComputedFields: never
@@ -218,6 +223,8 @@ export type Database = {
           created_at?: string
           full_name?: string | null
           id: string
+          latitude?: number | null
+          longitude?: number | null
           phone?: string | null
         }
         Update: {
@@ -227,6 +234,8 @@ export type Database = {
           created_at?: string
           full_name?: string | null
           id?: string
+          latitude?: number | null
+          longitude?: number | null
           phone?: string | null
         }
         Relationships: []
@@ -241,6 +250,8 @@ export type Database = {
           id: string
           image_url: string | null
           is_open: boolean
+          latitude: number | null
+          longitude: number | null
           min_order: number
           name: string
           owner_id: string
@@ -257,6 +268,8 @@ export type Database = {
           id?: string
           image_url?: string | null
           is_open?: boolean
+          latitude?: number | null
+          longitude?: number | null
           min_order?: number
           name: string
           owner_id: string
@@ -272,6 +285,8 @@ export type Database = {
           id?: string
           image_url?: string | null
           is_open?: boolean
+          latitude?: number | null
+          longitude?: number | null
           min_order?: number
           name?: string
           owner_id?: string
@@ -336,6 +351,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      calculate_delivery_fee: {
+        Args: { _distance_meters: number }
+        Returns: number
+      }
       claim_order: { Args: { _order_id: string }; Returns: undefined }
       has_role: {
         Args: {
@@ -356,6 +375,21 @@ export type Database = {
         }
         Returns: string
       }
+      place_order_by_road: {
+        Args: {
+          _address: string
+          _area_id: number
+          _customer_id: string
+          _distance_meters: number
+          _items: Json
+          _name: string
+          _note: string
+          _phone: string
+          _restaurant_id: string
+        }
+        Returns: string
+      }
+      save_rider_areas: { Args: { _area_ids: number[] }; Returns: undefined }
       set_my_role: {
         Args: { _role: Database["public"]["Enums"]["app_role"] }
         Returns: undefined
