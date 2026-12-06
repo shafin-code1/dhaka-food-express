@@ -356,6 +356,15 @@ export type Database = {
         Returns: number
       }
       claim_order: { Args: { _order_id: string }; Returns: undefined }
+      delivery_month_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          delivered_orders: number
+          gross_delivery_fees: number
+          net_earnings: number
+          platform_deduction: number
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -388,6 +397,23 @@ export type Database = {
           _restaurant_id: string
         }
         Returns: string
+      }
+      restaurant_month_summaries: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          delivered_orders: number
+          gross_sales: number
+          platform_fee_due: number
+          restaurant_id: string
+        }[]
+      }
+      restaurant_month_summary: {
+        Args: { _restaurant_id: string }
+        Returns: {
+          delivered_orders: number
+          gross_sales: number
+          platform_fee_due: number
+        }[]
       }
       save_rider_areas: { Args: { _area_ids: number[] }; Returns: undefined }
       set_my_role: {

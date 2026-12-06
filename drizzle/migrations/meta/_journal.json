@@ -22,6 +22,20 @@
       "when": 1796346141818,
       "tag": "0002_distance_pricing_and_rider_areas",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796563044476,
+      "tag": "0003_monthly_commission_summaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796563108487,
+      "tag": "0004_restaurant_monthly_summaries",
+      "breakpoints": true
     }
   ]
 }
