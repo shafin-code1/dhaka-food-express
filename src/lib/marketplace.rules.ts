@@ -51,6 +51,13 @@ export function formatTaka(amount: number): string {
   return `৳${new Intl.NumberFormat("en-BD", { maximumFractionDigits: 2 }).format(amount)}`;
 }
 
+export function normalizeBangladeshPhone(input: string): string | null {
+  let normalized = input.trim().replace(/[\s()-]/g, "");
+  if (/^01[3-9]\d{8}$/.test(normalized)) normalized = `+88${normalized}`;
+  else if (/^8801[3-9]\d{8}$/.test(normalized)) normalized = `+${normalized}`;
+  return /^\+8801[3-9]\d{8}$/.test(normalized) ? normalized : null;
+}
+
 export function isCurrentDhakaMonth(value: string | null, now = new Date()): boolean {
   if (!value) return false;
   const date = new Date(value);

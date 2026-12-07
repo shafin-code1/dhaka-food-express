@@ -8,6 +8,7 @@ import {
   canUseRestaurantForCart,
   isSupportedPaymentMethod,
   isValidRiderAreaSelection,
+  normalizeBangladeshPhone,
 } from "@/lib/marketplace.rules";
 
 describe("marketplace rules", () => {
@@ -33,6 +34,12 @@ describe("marketplace rules", () => {
   it("accepts cash on delivery as the only payment method", () => {
     expect(isSupportedPaymentMethod("cash_on_delivery")).toBe(true);
     expect(isSupportedPaymentMethod("card")).toBe(false);
+  });
+
+  it("normalizes valid Bangladesh mobile numbers for phone verification", () => {
+    expect(normalizeBangladeshPhone("01712345678")).toBe("+8801712345678");
+    expect(normalizeBangladeshPhone("+880 1712345678")).toBe("+8801712345678");
+    expect(normalizeBangladeshPhone("0212345678")).toBeNull();
   });
 
   it("charges Tk 30 minimum and Tk 1 per completed 200 m block", () => {
